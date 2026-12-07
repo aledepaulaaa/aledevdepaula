@@ -49,6 +49,15 @@ const contactContent = {
         pt: "O pedido segue pelo WhatsApp: se a conversa não abriu, toque abaixo para enviar.",
         en: "The request is sent via WhatsApp: if the chat didn't open, tap below to send it.",
       }),
+      sending: t({ pt: "Enviando...", en: "Sending..." }),
+      error: t({
+        pt: "Não foi possível enviar o seu pedido agora.",
+        en: "Your request couldn't be sent right now.",
+      }),
+      errorHint: t({
+        pt: "Seus dados não se perderam: toque abaixo para enviar o mesmo pedido pelo WhatsApp.",
+        en: "Your details weren't lost: tap below to send the same request via WhatsApp.",
+      }),
       openWhatsapp: t({ pt: "Abrir WhatsApp", en: "Open WhatsApp" }),
       privacy: t({
         pt: "Seus dados são usados só para preparar a auditoria e responder ao seu pedido. Solicitações de reserva de clientes, quando existirem no projeto, ficam registradas apenas para a sua equipe aprovar.",

@@ -1,7 +1,9 @@
 import { ReactNode } from 'react';
-import { CircleCheck, MessageSquare, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
+import { useLocale } from 'react-intlayer';
 import { Card } from './Card';
 import { Button } from './Button';
+import { AuditFormStatus } from './AuditFormStatus';
 import { useAuditForm } from '../hooks/useAuditForm';
 
 export interface AuditFormProps {
@@ -34,26 +36,22 @@ function Field({ id, label, error, children, className = '' }: FieldProps) {
 }
 
 export function AuditForm({ labels }: AuditFormProps) {
-  const { register, onSubmit, formState: { errors }, isSubmitted, whatsappUrl } = useAuditForm();
+  const { locale } = useLocale();
+  const { register, onSubmit, formState: { errors }, status, whatsappUrl } = useAuditForm(String(locale));
   const required = { required: true };
+  const isSending = status === 'sending';
 
-  if (isSubmitted) {
-    return (
-      <Card className="p-8 rounded-3xl text-center flex flex-col items-center gap-4" >
-        <CircleCheck className="w-12 h-12 text-emerald-500" />
-        <p className="text-lg font-semibold" role="status">{labels.success}</p>
-        <p className="text-sm text-light-fg/70 dark:text-dark-fg/70">{labels.successHint}</p>
-        <a href={whatsappUrl ?? '#'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500 hover:underline">
-          <MessageSquare size={16} /> {labels.openWhatsapp}
-        </a>
-      </Card>
-    );
+  if (status === 'sent' || status === 'whatsapp' || status === 'error') {
+    return <AuditFormStatus status={status} whatsappUrl={whatsappUrl} labels={labels} />;
   }
 
   return (
     <Card className="p-8 rounded-3xl">
       <h3 className="text-2xl font-bold mb-6">{labels.title}</h3>
-      <form onSubmit={onSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <form onSubmit={onSubmit} noValidate aria-busy={isSending} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <input tabIndex={-1} autoComplete="off" {...register('hp')} />
+        </div>
         <Field id="audit-name" label={labels.name} error={errors.name && labels.required}>
           <input id="audit-name" autoComplete="name" className={inputClass} aria-invalid={!!errors.name} {...register('name', required)} />
         </Field>
@@ -81,8 +79,8 @@ export function AuditForm({ labels }: AuditFormProps) {
           <textarea id="audit-message" rows={4} className={inputClass} {...register('message')} />
         </Field>
         <div className="md:col-span-2 flex flex-col gap-4">
-          <Button type="submit" variant="primary" className="rounded-full font-bold uppercase tracking-widest text-sm px-8 py-4 !cursor-pointer self-start">
-            <Send className="w-4 h-4" /> {labels.submit}
+          <Button type="submit" variant="primary" disabled={isSending} className="rounded-full font-bold uppercase tracking-widest text-sm px-8 py-4 !cursor-pointer self-start">
+            <Send className="w-4 h-4" /> {isSending ? labels.sending : labels.submit}
           </Button>
           <p className="text-xs text-light-fg/60 dark:text-dark-fg/60 leading-relaxed">{labels.privacy}</p>
         </div>

@@ -3,7 +3,13 @@ import { useForm } from 'react-hook-form';
 
 export const WHATSAPP_NUMBER = '5531983347898';
 
+/** URL do Google Apps Script (veja integrations/google-apps-script/README.md). Vazio = só WhatsApp. */
+export const LEADS_ENDPOINT: string = import.meta.env.VITE_LEADS_ENDPOINT ?? '';
+
 export type AuditNiche = 'hotel' | 'restaurant' | 'other';
+
+/** idle: preenchendo · sending: enviando · sent: chegou no e-mail · whatsapp: enviado pelo WhatsApp · error: falhou */
+export type AuditStatus = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error';
 
 export interface AuditFormValues {
   name: string;
@@ -13,6 +19,8 @@ export interface AuditFormValues {
   website: string;
   contact: string;
   message: string;
+  /** Campo armadilha: fica invisível e só robôs preenchem. */
+  hp: string;
 }
 
 const nicheLabels: Record<AuditNiche, string> = {
@@ -40,17 +48,45 @@ export function buildWhatsappUrl(values: AuditFormValues): string {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(buildAuditMessage(values))}`;
 }
 
-export function useAuditForm() {
+/**
+ * Envia o pedido ao Apps Script. O corpo vai como text/plain para evitar o
+ * preflight de CORS, que o Apps Script não responde.
+ */
+export async function sendLead(values: AuditFormValues, locale: string): Promise<boolean> {
+  const response = await fetch(LEADS_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ ...values, locale }),
+  });
+  if (!response.ok) return false;
+  const result = await response.json().catch(() => null);
+  return result?.ok === true;
+}
+
+export function useAuditForm(locale: string) {
+  const [status, setStatus] = useState<AuditStatus>('idle');
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const form = useForm<AuditFormValues>({
-    defaultValues: { name: '', company: '', niche: '', city: '', website: '', contact: '', message: '' },
+    defaultValues: { name: '', company: '', niche: '', city: '', website: '', contact: '', message: '', hp: '' },
   });
 
-  const onSubmit = form.handleSubmit((values) => {
+  const onSubmit = form.handleSubmit(async (values) => {
     const url = buildWhatsappUrl(values);
     setWhatsappUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+
+    if (!LEADS_ENDPOINT) {
+      setStatus('whatsapp');
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      setStatus((await sendLead(values, locale)) ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
   });
 
-  return { ...form, onSubmit, whatsappUrl, isSubmitted: whatsappUrl !== null };
+  return { ...form, onSubmit, status, whatsappUrl };
 }
