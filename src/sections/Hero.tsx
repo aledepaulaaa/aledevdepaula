@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '../components/Button';
 import { ArrowRight, Code2 } from 'lucide-react';
 import { useIntlayer } from 'react-intlayer';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export function Hero() {
   const content = useIntlayer('hero');
@@ -9,11 +10,7 @@ export function Hero() {
   // Fallback para evitar erro de desestruturação se o content vier indefinido temporariamente
   if (!content) return null;
 
-  const { badge, title, subtitle, ctaPrimary, ctaSecondary } = content;
-
-  const handleContact = () => {
-    window.open('https://api.whatsapp.com/send?phone=5531983347898', '_blank');
-  };
+  const { badge, title, subtitle, ctaPrimary, ctaSecondary, supportLine } = content;
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
@@ -36,23 +33,26 @@ export function Hero() {
           
           <h1 className="text-5xl md:text-7xl font-extrabold mb-8 leading-tight tracking-tight">
             {title.part1} <br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-dark-primary to-dark-accent bg-clip-text text-transparent">{title.highlight}</span> <br className="hidden md:block"/>
-            {title.part2}
+            <span className="bg-gradient-to-r from-dark-primary to-dark-accent bg-clip-text text-transparent">{title.highlight}</span>
           </h1>
           
-          <p className="text-lg md:text-2xl mb-10 text-light-fg/70 dark:text-dark-fg/70 max-w-3xl mx-auto font-light leading-relaxed">
+          <p className="text-lg md:text-xl mb-10 text-light-fg/70 dark:text-dark-fg/70 max-w-3xl mx-auto font-light leading-relaxed">
             {subtitle}
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="primary" onClick={handleContact} className="w-full sm:w-auto text-lg px-8 py-4 group rounded-full font-bold uppercase tracking-widest !cursor-pointer">
+            <Button variant="primary" onClick={() => scrollToSection('audit-form')} className="w-full sm:w-auto text-lg px-8 py-4 group rounded-full font-bold uppercase tracking-widest !cursor-pointer">
               {ctaPrimary}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button variant="outline" onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })} className="w-full sm:w-auto text-lg px-8 py-4 rounded-full font-bold uppercase tracking-widest !cursor-pointer">
+            <Button variant="outline" onClick={() => scrollToSection('how-it-works')} className="w-full sm:w-auto text-lg px-8 py-4 rounded-full font-bold uppercase tracking-widest !cursor-pointer">
               {ctaSecondary}
             </Button>
           </div>
+
+          <p className="mt-6 text-sm text-light-fg/60 dark:text-dark-fg/60 max-w-2xl mx-auto">
+            {supportLine}
+          </p>
         </motion.div>
       </div>
     </section>

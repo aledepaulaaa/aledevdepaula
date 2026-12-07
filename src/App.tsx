@@ -3,6 +3,11 @@ import { Header } from './components/Layout/Header';
 import { Footer } from './components/Layout/Footer';
 import { Hero } from './sections/Hero';
 import { Services } from './sections/Services';
+import { AiDiagnosis } from './sections/AiDiagnosis';
+import { Deliverables } from './sections/Deliverables';
+import { Niches } from './sections/Niches';
+import { HowItWorks } from './sections/HowItWorks';
+import { Security } from './sections/Security';
 import { Portfolio } from './sections/Portfolio';
 import { Contact } from './sections/Contact';
 import { About } from './sections/About';
@@ -14,6 +19,11 @@ function Home() {
     <>
       <Hero />
       <Services />
+      <AiDiagnosis />
+      <Deliverables />
+      <Niches />
+      <HowItWorks />
+      <Security />
       <Portfolio />
       <Contact />
     </>

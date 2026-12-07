@@ -3,7 +3,7 @@
   <!-- Root / Home -->
   <url>
     <loc>https://aledepauladev.com/</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,7 +11,7 @@
   <!-- Sobre -->
   <url>
     <loc>https://aledepauladev.com/sobre</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

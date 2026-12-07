@@ -1,12 +1,15 @@
 import { motion } from 'framer-motion';
 import { useIntlayer } from 'react-intlayer';
-import { Mail, MessageSquare } from 'lucide-react';
+import { ArrowRight, Mail, MessageSquare } from 'lucide-react';
 import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+import { AuditForm } from '../components/AuditForm';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export function Contact() {
   const content = useIntlayer('contact');
   if (!content) return null;
-  const { title, subtitle, whatsapp, email } = content;
+  const { title, subtitle, cta, whatsapp, email, form } = content;
 
   return (
     <section id="contact" className="py-24 bg-light-bg/50 dark:bg-dark-bg/50">
@@ -20,9 +23,17 @@ export function Contact() {
           >
             {title}
           </motion.h2>
-          <p className="text-xl text-light-fg/70 dark:text-dark-fg/70 font-light">
+          <p className="text-xl text-light-fg/70 dark:text-dark-fg/70 font-light mb-10">
             {subtitle}
           </p>
+          <Button variant="primary" onClick={() => scrollToSection('audit-form')} className="rounded-full font-bold uppercase tracking-widest text-sm px-8 py-4 group !cursor-pointer">
+            {cta}
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </Button>
+        </div>
+
+        <div id="audit-form" className="mb-12 scroll-mt-32">
+          <AuditForm labels={form} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

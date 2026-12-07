@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '../components/Button';
 import { Github } from '../components/Icons/Github';
-import { ExternalLink } from 'lucide-react';
+import { Bot, ExternalLink } from 'lucide-react';
 import { useIntlayer } from 'react-intlayer';
 
 interface ProjectLinkInfo {
@@ -11,19 +11,46 @@ interface ProjectLinkInfo {
   platformLink?: string;
   isSaas: boolean;
   isDevelopment?: boolean;
+  isAgentBase?: boolean;
 }
 
 const projectsLinks: ProjectLinkInfo[] = [
   {
     id: 'biomeat',
+    isAgentBase: true,
     image: '/assets/img/biomeat.png',
+    platformLink: 'https://biomeat.com.br/',
     isSaas: false
   },
   {
     id: 'bora',
+    isAgentBase: true,
     image: '/assets/img/bora.png',
     link: 'https://github.com/aledepaulaaa/bora',
     isSaas: true
+  },
+  {
+    id: 'integrador',
+    isAgentBase: true,
+    image: '/assets/img/integrador.png',
+    link: 'https://github.com/aledepaulaaa/integrador_notas_fiscais',
+    isSaas: false
+  },
+  {
+    id: 'saas_contabil',
+    isAgentBase: true,
+    image: '/assets/img/saas_contabil.png',
+    link: 'https://github.com/aledepaulaaa/projeto_contabil',
+    isSaas: true,
+    isDevelopment: true
+  },
+  {
+    id: 'sintonizai',
+    image: '/assets/img/sintonizai.png',
+    link: 'https://github.com/aledepaulaaa/sintonizai-app-mobile',
+    platformLink: 'https://sintonizai.app.br/',
+    isSaas: false,
+    isDevelopment: true
   },
   {
     id: 'rastrearja',
@@ -38,12 +65,6 @@ const projectsLinks: ProjectLinkInfo[] = [
     isSaas: false
   },
   {
-    id: 'solida',
-    image: '/assets/img/solida.png',
-    platformLink: 'https://solida.pro/',
-    isSaas: false
-  },
-  {
     id: 'aznegadaz',
     image: '/assets/img/aznegadaz.png',
     link: 'https://github.com/aledepaulaaa/aznegadaz',
@@ -51,24 +72,17 @@ const projectsLinks: ProjectLinkInfo[] = [
     isDevelopment: true
   },
   {
-    id: 'integrador',
-    image: '/assets/img/integrador.png',
-    link: 'https://github.com/aledepaulaaa/integrador_notas_fiscais',
+    id: 'solida',
+    image: '/assets/img/solida.png',
+    platformLink: 'https://solida.pro/',
     isSaas: false
-  },
-  {
-    id: 'saas_contabil',
-    image: '/assets/img/saas_contabil.png',
-    link: 'https://github.com/aledepaulaaa/projeto_contabil',
-    isSaas: true,
-    isDevelopment: true
   }
 ];
 
 export function Portfolio() {
   const content = useIntlayer('portfolio');
   if (!content) return null;
-  const { title, viewGithub, viewPlatform, saasLabel, projects, developmentLabel } = content;
+  const { title, viewGithub, viewPlatform, saasLabel, projects, developmentLabel, agentBaseLabel } = content;
 
   return (
     <section id="portfolio" className="py-24 bg-light-bg/50 dark:bg-dark-bg/50">
@@ -100,7 +114,7 @@ export function Portfolio() {
                 <div className="aspect-video overflow-hidden relative">
                   <img
                     src={links?.image || '/assets/img/saas_contabil.png'}
-                    alt={project.title}
+                    alt={project.title?.value ?? String(project.title)}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => { e.currentTarget.src = '/assets/img/saas_contabil.png' }}
                   />
@@ -121,6 +135,12 @@ export function Portfolio() {
                 </div>
 
                 <div className="p-8">
+                  {links?.isAgentBase && (
+                    <div className="inline-flex items-center gap-2 mb-4 text-[10px] uppercase tracking-widest font-bold text-dark-accent border border-dark-accent/30 bg-dark-accent/10 px-3 py-1 rounded-full">
+                      <Bot className="w-3.5 h-3.5" />
+                      {agentBaseLabel}
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag: any, idx: number) => (
                       <span key={`project-${index}-tag-${idx}`} className="text-[10px] uppercase tracking-widest font-bold px-2 py-1 bg-dark-primary/10 text-dark-primary rounded-md">
@@ -130,7 +150,7 @@ export function Portfolio() {
                   </div>
 
                   <h3 className="text-2xl font-bold mb-3 group-hover:text-dark-primary transition-colors">{project.title}</h3>
-                  <p className="text-light-fg/70 dark:text-dark-fg/70 mb-8 line-clamp-3 text-sm leading-relaxed">
+                  <p className="text-light-fg/70 dark:text-dark-fg/70 mb-8 line-clamp-4 text-sm leading-relaxed">
                     {project.description}
                   </p>
 

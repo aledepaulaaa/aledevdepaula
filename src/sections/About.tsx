@@ -13,7 +13,7 @@ const certificateLinks: Record<string, string> = {
 export function About() {
   const content = useIntlayer('about');
   if (!content) return null;
-  const { title, intro, description, vision, experience, educationTitle, courseTitle, degree, degreeStatus, courses } = content;
+  const { title, intro, description, sectorExperience, vision, experience, educationTitle, courseTitle, degree, degreeStatus, courses } = content;
 
   const skills = [
     { category: 'Languages', items: ['TypeScript', 'JavaScript', 'Java'] },
@@ -88,6 +88,7 @@ export function About() {
             
             <div className="space-y-6 text-lg text-light-fg/80 dark:text-dark-fg/80 leading-relaxed font-light mb-12">
               <p>{description}</p>
+              <p>{sectorExperience}</p>
               <p>{vision}</p>
             </div>
 
