@@ -30,3 +30,7 @@ npm run dev
 # Fazer Build Estático 
 npm run build
 ```
+
+## 📚 Guias
+
+*   [Formulário de site → Google Sheets + e-mail (Google Apps Script)](GUIA-INTEGRACAO-EMAIL-GOOGLE-SHEETS.md): como o formulário de auditoria grava os pedidos numa planilha e avisa por e-mail sem servidor e sem custo, e como usar a planilha como base de dados para sites de clientes.
